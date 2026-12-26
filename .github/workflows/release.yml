@@ -188,6 +188,10 @@ jobs:
           pnpm install --frozen-lockfile
           # Generates gen/android/ and its Gradle project.
           pnpm tauri android init --ci
+          # The deep-link plugin does not generate an
+          # intent filter for the custom `reposhield` scheme
+          # on Android; add it before building.
+          python3 ../../scripts/patch-android-manifest.py src-tauri/gen/android/app/src/main/AndroidManifest.xml
           # Install exactly the SDK/NDK versions the generated
           # project declares, so the build never depends on
           # guessed package versions.
