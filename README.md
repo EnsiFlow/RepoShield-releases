@@ -1,57 +1,53 @@
-# RepoShield — Releases
+# RepoShield
 
-**Binaires officiels de RepoShield**, l’application de sécurité pour vos dépôts GitHub : scanners de secrets, dépendances, IaC, workflows GitHub Actions, suivi des problèmes, activité IA.
+RepoShield est une application de sécurité pour vos dépôts GitHub. Elle détecte les secrets exposés, les vulnérabilités de dépendances, les failles de configuration IaC et les problèmes dans vos workflows GitHub Actions, puis vous aide à les corriger — avec un suivi des problèmes et une assistance IA intégrée.
 
-Ce dépôt est **public par design** : il ne contient que les workflows de build et les binaires compilés. Le code source vit dans un dépôt privé et n’est jamais publié ici.
+Ce dépôt publie les binaires officiels de l’application, pour Linux et Android. Le code source se trouve dans un dépôt privé ; seuls les programmes compilés sont distribués ici.
 
-## Installer
+## Télécharger
 
-Rendez-vous sur la page [Releases](https://github.com/EnsiFlow/RepoShield-releases/releases) et téléchargez le fichier correspondant à votre plateforme :
+Choisissez la version correspondant à votre système sur la page [Releases](https://github.com/EnsiFlow/RepoShield-releases/releases) :
 
-| Plateforme | Fichier |
+| Plateforme | Fichier à télécharger |
 |---|---|
-| Linux (Debian/Ubuntu) | `RepoShield_0.1.0_amd64.deb` |
-| Linux (Fedora/RHEL) | `RepoShield-0.1.0-1.x86_64.rpm` |
-| Linux (portable) | `RepoShield_0.1.0_amd64.AppImage` |
+| Linux — Debian / Ubuntu | `RepoShield_0.1.0_amd64.deb` |
+| Linux — Fedora / RHEL | `RepoShield-0.1.0-1.x86_64.rpm` |
+| Linux — portable | `RepoShield_0.1.0_amd64.AppImage` |
 | Android (arm64) | `RepoShield-0.1.0-android-aarch64.apk` |
 
 ### Linux
 
 ```sh
-sudo apt install ./RepoShield_0.1.0_amd64.deb        # Debian/Ubuntu
-sudo dnf install ./RepoShield-0.1.0-1.x86_64.rpm     # Fedora
-./RepoShield_0.1.0_amd64.AppImage                    # portable
+# Debian / Ubuntu
+sudo apt install ./RepoShield_0.1.0_amd64.deb
+
+# Fedora / RHEL
+sudo dnf install ./RepoShield-0.1.0-1.x86_64.rpm
+
+# Portable
+chmod +x RepoShield_0.1.0_amd64.AppImage
+./RepoShield_0.1.0_amd64.AppImage
 ```
 
 ### Android
 
-Installez l’APK directement depuis l’appareil (autorisez les installations depuis cette source si nécessaire). L’APK est signé et cible par défaut l’API sur le réseau local : `http://192.168.1.170:8080` — l’API doit donc tourner sur cette adresse sur votre réseau.
+Installez l’APK directement sur votre appareil. L’application est signée et préconfigurée pour se connecter à l’API RepoShield sur le réseau local (`http://192.168.1.170:8080`) ; l’API doit être accessible depuis l’appareil au moment de la première connexion.
 
 ### Premier lancement
 
-1. Lancez RepoShield et choisissez **Se connecter avec GitHub**.
-2. Autorisez l’application dans le navigateur, puis revenez dans RepoShield.
-3. Connectez vos installations GitHub et lancez vos premiers scans.
+1. Ouvrez RepoShield et sélectionnez **Se connecter avec GitHub**.
+2. Autorisez l’application dans votre navigateur.
+3. Connectez vos installations GitHub, puis lancez vos scans.
 
-Les jetons restent dans le trousseau du système (ou Android Keystore) — jamais exposés au code JavaScript, jamais écrits en clair sur le disque.
+Vos jetons d’accès sont conservés dans le trousseau système (ou Android Keystore) et ne sont jamais exposés au code JavaScript de l’interface.
 
-## Comment les releases sont produites
+## À propos des publications
 
-Les builds sont déclenchés manuellement depuis l’onglet **Actions** de ce dépôt :
+Les binaires sont construits automatiquement par GitHub Actions à partir du code source privé, puis publiés dans ce dépôt. Les builds Android seuls permettent des itérations rapides ; les releases complètes incluent les paquets Linux et l’APK signé.
 
-- **`Android APK`** — build Android seul (rapide, pas de build Linux). Sert à itérer sur l’APK.
-- **`Release`** — build complet (Linux + Android) puis publication d’une release GitHub ici, avec les notes de version.
+La version actuelle est la **v0.1.0**, en cours de validation. Les versions pour Windows et macOS arriveront ultérieurement.
 
-Chaque workflow récupère le code source depuis le dépôt privé `EnsiFlow/RepoShield` à l’aide d’un token fine-grained **en lecture seule** (`PRIVATE_REPO_TOKEN`, secret Actions). Les minutes de CI sont donc comptées sur ce dépôt public, sans exposer le source.
+## Signaler un problème
 
-Les APK de release sont signés en post-build avec `apksigner` (v2 + v3) et vérifiés avant publication.
-
-## Statut
-
-Version actuelle : **v0.1.0** (brouillon, en validation). Les builds Windows et macOS sont prévus ultérieurement.
-
-## Sécurité
-
-- Les secrets ne sont pas présents dans ce dépôt (seul le nom du secret est référencé dans les workflows).
-- Les binaires publiés sont des artefacts compilés uniquement — aucune source, aucune clé, aucun jeton.
-- Signaler une faille : utilisez l’onglet **Security → Report a vulnerability** de ce dépôt.
+- Bug ou demande de fonctionnalité : ouvrez une [issue](https://github.com/EnsiFlow/RepoShield-releases/issues).
+- Vulnérabilité de sécurité : utilisez l’onglet **Security → Report a vulnerability** de ce dépôt plutôt qu’une issue publique.
