@@ -39,6 +39,10 @@ on:
         description: "Create a draft release for review first"
         type: boolean
         default: true
+      ref:
+        description: "Private repo ref to build (default: main)"
+        required: false
+        default: main
 
 permissions:
   contents: write
