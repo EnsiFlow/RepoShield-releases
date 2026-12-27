@@ -317,14 +317,14 @@ jobs:
           test "${#FILES[@]}" -gt 0 || { echo "no bundle files found"; exit 1; }
           # Re-running for the same version updates the existing
           # release instead of failing: assets are replaced.
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo EnsiFlow/RepoShield-releases >/dev/null 2>&1; then
             echo "Release $TAG exists — replacing its assets."
-            gh release upload "$TAG" --clobber "${FILES[@]}"
+            gh release upload "$TAG" --repo EnsiFlow/RepoShield-releases --clobber "${FILES[@]}"
             echo "Release $TAG updated with ${#FILES[@]} files."
             exit 0
           fi
           DRAFT_FLAG=()
           if [[ "$DRAFT" == "true" ]]; then DRAFT_FLAG=(--draft); fi
-          gh release create "$TAG" --title "RepoShield $TAG" \
+          gh release create "$TAG" --repo EnsiFlow/RepoShield-releases --title "RepoShield $TAG" \
             "${DRAFT_FLAG[@]}" --notes-file RELEASE-NOTES.md "${FILES[@]}"
           echo "Release $TAG created (draft=$DRAFT) with ${#FILES[@]} files."
